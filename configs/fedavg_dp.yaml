@@ -1,0 +1,6 @@
+name: fedavg_dp
+# Central DP: the server clips each client update to clipping_norm and adds Gaussian noise.
+fl:
+  strategy: fedavg
+privacy:
+  enabled: true

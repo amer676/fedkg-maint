@@ -1,0 +1,22 @@
+# Environments & secrets
+.venv/
+venv/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data, results, checkpoints (never committed)
+data/*
+!data/README.md
+outputs/
+checkpoints/
+*.pt
+*.ckpt
+
+# OS
+.DS_Store

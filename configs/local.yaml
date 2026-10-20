@@ -1,0 +1,2 @@
+name: local
+# Each training client trains alone for train.epochs; every local model is scored on the held-out client.

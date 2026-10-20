@@ -1,0 +1,4 @@
+name: fedprox
+fl:
+  strategy: fedprox
+  proximal_mu: 0.01

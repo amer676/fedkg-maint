@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fedkg"
+version = "0.1.0"
+description = "FedKG-Maint: privacy-preserving federated predictive maintenance with a knowledge graph + LLM explanations"
+requires-python = ">=3.11"
+# Dependencies are pinned in requirements.txt.
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

@@ -1,0 +1,6 @@
+name: azure_fedavg
+# FedAvg on Microsoft Azure PdM (needs `make data-azure`). Task becomes failure-within-24h classification.
+data:
+  dataset: azure
+fl:
+  strategy: fedavg

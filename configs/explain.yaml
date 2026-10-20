@@ -1,0 +1,15 @@
+name: explain
+# Explains predictions of a trained model on the held-out client, with and without KG facts.
+explain:
+  source_experiment: fedavg   # loads outputs/<source_experiment>/model.pt
+  units: [1, 2, 3]            # test units / machines to explain
+  max_facts: 12
+  top_sensors: 3
+
+llm:
+  provider: dummy             # dummy (offline) | anthropic | openai | ollama
+  model: claude-opus-5-5      # e.g. gpt-5 for openai, llama3.2 for ollama
+  max_tokens: 16000
+  effort: low                 # Anthropic only: low | medium | high | xhigh | max
+  temperature: 0.0            # OpenAI-compatible only (current Claude models reject sampling params)
+  base_url: null              # OpenAI-compatible only; defaults to OPENAI_BASE_URL or Ollama's localhost URL

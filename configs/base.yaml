@@ -1,0 +1,47 @@
+# Shared defaults. Every experiment YAML in this folder is deep-merged on top of this file,
+# and any key can be overridden from the CLI:  --set fl.num_rounds=5 seed=1
+name: base
+seed: 42
+device: auto              # auto | cpu | cuda
+output_root: outputs      # metrics land in outputs/<name>/metrics.json
+
+data:
+  dataset: cmapss         # cmapss | azure
+  root: data/raw
+  cmapss:
+    train_clients: [FD001, FD002, FD003]   # one "factory" per sub-dataset (non-IID)
+    heldout_client: FD004                  # unseen factory, never trained on
+    window: 30
+    stride: 1
+    rul_cap: 125          # piecewise-linear RUL target, also applied to test labels
+  azure:
+    train_clients: [model1, model2, model3]  # machines grouped by model
+    heldout_client: model4
+    window: 24            # hours
+    stride: 4
+    horizon: 24           # label = failure within the next N hours
+    test_fraction: 0.2    # last 20% of each client's timeline is its test set
+
+model:
+  name: lstm              # lstm | transformer
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.2
+
+train:                    # local / centralized baselines
+  epochs: 10              # = fl.num_rounds * fl.local_epochs for a matched compute budget
+  batch_size: 256
+  lr: 0.001
+
+fl:
+  strategy: fedavg        # fedavg | fedprox
+  num_rounds: 10
+  local_epochs: 1
+  fraction_train: 1.0
+  proximal_mu: 0.0        # FedProx only
+
+privacy:
+  enabled: false
+  noise_multiplier: 0.1   # Gaussian noise std = noise_multiplier * clipping_norm / num_sampled_clients
+  clipping_norm: 5.0      # L2 bound on each client's model update
+  delta: 1.0e-5
