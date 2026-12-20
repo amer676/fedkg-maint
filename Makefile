@@ -2,7 +2,7 @@ PY ?= python
 # Extra CLI flags, e.g.  make fedavg ARGS="--set fl.num_rounds=5 seed=1"
 ARGS ?=
 
-.PHONY: install data data-cmapss data-azure local central fedavg fedprox fedavg_dp azure explain test all
+.PHONY: install data data-cmapss data-azure local central fedavg fedprox fedavg_dp azure explain test all results
 
 install:
 	$(PY) -m pip install -r requirements.txt
@@ -42,3 +42,7 @@ test:
 	$(PY) -m pytest -q
 
 all: local central fedavg fedprox fedavg_dp
+
+# Every experiment x 3 seeds, then results/RESULTS.md + rounds.png (about 30 min on a laptop CPU)
+results:
+	PY=$(PY) bash scripts/run_all.sh

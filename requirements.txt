@@ -13,4 +13,5 @@ python-dotenv==1.2.4
 anthropic==1.16.0
 openai==3.35.1
 kaggle==2.2.4
+matplotlib==3.11.2
 pytest==9.1.1
