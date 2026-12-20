@@ -93,7 +93,7 @@ def _plot_rounds(runs: dict, exps: list[str]) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    fig, ax = plt.subplots(figsize=(7, 4))
+    fig, ax = plt.subplots(figsize=(9, 4))
     for e in exps:
         curves = np.array([[p["rmse"] for p in r["rounds"]] for r in runs[e]])
         mean = curves.mean(axis=0)
@@ -104,7 +104,7 @@ def _plot_rounds(runs: dict, exps: list[str]) -> None:
             ax.axhline(np.mean([r["heldout"]["rmse"] for r in runs[e]]), color="grey", linestyle=style, label=f"{e} (final)")
     ax.set_xlabel("FL round")
     ax.set_ylabel("RMSE on held-out FD004 (cycles)")
-    ax.legend()
+    ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1), frameon=False)
     ax.grid(alpha=0.3)
     fig.tight_layout()
     fig.savefig(RES / "rounds.png", dpi=150)
