@@ -28,6 +28,13 @@ def test_metrics():
     assert paired_test([1, 2, 3, 4], [1, 2, 3, 4])["wilcoxon_p"] == 1.0
 
 
+def test_grounding_metric():
+    from fedkg.llm.explain import grounding
+
+    g = grounding("HPC wear is likely; also inspect the fan.", "- component 'HPC' --affects--> ...", ["HPC", "fan", "LPT"])
+    assert g == {"entities_named": 2, "supported": 1, "unsupported": 1, "grounding_rate": 0.5}
+
+
 def _metrics(cfg):
     return json.loads((Path(cfg["output_root"]) / cfg["name"] / "metrics.json").read_text())
 

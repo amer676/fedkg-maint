@@ -4,6 +4,7 @@
 """
 
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -43,6 +44,22 @@ def explain(llm: LLM, machine: str, prediction: float, task: str, sensors, facts
     return {"prompt": prompt, "explanation": llm.generate(prompt, system=SYSTEM)}
 
 
+def grounding(explanation: str, prompt: str, entities: list[str]) -> dict[str, float]:
+    """Automatic grounding check: which KG entities the explanation names, and are they in its evidence?
+
+    `supported` = named entities that also appear in the prompt (traceable to the evidence);
+    `unsupported` = named entities the prompt never gave (a hallucination proxy). A cheap,
+    deterministic stand-in for human or LLM-as-judge rating.
+    """
+    def named(text: str) -> set[str]:
+        return {e for e in entities if re.search(rf"(?<![\w-]){re.escape(e)}(?![\w-])", text, re.IGNORECASE)}
+
+    said, given = named(explanation), named(prompt)
+    supported = len(said & given)
+    return {"entities_named": len(said), "supported": supported, "unsupported": len(said - given),
+            "grounding_rate": supported / len(said) if said else 1.0}
+
+
 def build_client_graph(cfg: dict, client: str, ids):
     if cfg["data"]["dataset"] == "cmapss":
         from fedkg.kg.build import build_cmapss_graph
@@ -76,9 +93,15 @@ def run(cfg: dict) -> dict:
         results.append({"machine": machine, "prediction": pred, "y_true": float(data.y_test[i]),
                         "with_kg": explain(llm, machine, pred, task, sensors, facts),
                         "without_kg": explain(llm, machine, pred, task, sensors, None)})
+    entities = [d["name"] for _, d in graph.nodes(data=True)
+                if d["type"] in ("component", "sensor", "failure_mode", "maintenance_action")]
+    scores = {mode: [grounding(r[mode]["explanation"], r[mode]["prompt"], entities) for r in results]
+              for mode in ("with_kg", "without_kg")}
+    for r, w, wo in zip(results, scores["with_kg"], scores["without_kg"]):
+        r["with_kg"]["grounding"], r["without_kg"]["grounding"] = w, wo
     (output_dir(cfg) / "explanations.json").write_text(json.dumps(results, indent=2))
-    # TODO: score with/without-KG explanations (e.g. LLM-as-judge or human rating) and report here.
-    metrics = {"n_explained": len(results), "llm": {k: cfg["llm"][k] for k in ("provider", "model")}}
+    metrics = {"n_explained": len(results), "llm": {k: cfg["llm"][k] for k in ("provider", "model")},
+               "grounding": {mode: {k: float(np.mean([s[k] for s in ss])) for k in ss[0]} for mode, ss in scores.items()}}
     write_metrics(cfg, metrics)
     return {"explanations": results, **metrics}
 
