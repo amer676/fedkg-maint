@@ -12,7 +12,7 @@ One privacy mechanism is included: differential privacy on client updates.
 | Privacy | central DP: server-side clipping + Gaussian noise, with an ε accountant | **runs** (Opacus DP-SGD helper is included but not wired in) |
 | Metrics | RMSE, NASA score, F1, PR-AUC, communication cost, paired significance tests | **runs** |
 | KG | shared schema, one local graph per client, retrieval of nearby facts | minimal working version |
-| LLM explanations | explanations with vs. without KG facts; providers: Anthropic, OpenAI-compatible (incl. Ollama), dummy | minimal working version (explanation quality isn't scored yet) |
+| LLM explanations | explanations with vs. without KG facts, scored by an automatic KG grounding check; providers: Anthropic, OpenAI-compatible (incl. Ollama), dummy | **runs** (reported results use the offline dummy model) |
 | Azure PdM (failure within 24 h classification) | loader, labels, per-model clients, KG | written; **only tested on synthetic data so far** (Kaggle credentials needed) |
 | Transformer model | small encoder | untuned |
 
@@ -23,10 +23,12 @@ git clone https://github.com/amer676/fedkg-maint.git && cd fedkg-maint
 python3.11 -m venv .venv && source .venv/bin/activate
 make install          # pip install -r requirements.txt && pip install -e .
 cp .env.example .env  # only needed for LLM providers / Kaggle
-make data-cmapss      # NASA C-MAPSS into data/raw/cmapss (no account needed)
+make data-cmapss      # C-MAPSS into data/raw/cmapss (NASA link, then a Kaggle mirror)
 ```
 
-The Azure dataset needs Kaggle credentials. See [data/README.md](data/README.md), then run `make data-azure`.
+NASA's C-MAPSS link returned HTTP 403 in December 2026. The script then tries a Kaggle mirror, which needs
+Kaggle credentials, or you can copy the files in by hand. The Azure dataset always needs Kaggle credentials.
+See [data/README.md](data/README.md).
 
 ## Run experiments
 
@@ -41,7 +43,11 @@ make fedprox
 make fedavg_dp    # FedAvg + central DP (reports epsilon)
 make explain      # LLM explanations for the fedavg model (provider: dummy by default)
 make test         # smoke tests on synthetic data
+make results      # everything above over 3 seeds + a DP sweep + explanations, then results/RESULTS.md
 ```
+
+`make results` (`scripts/run_all.sh`) names runs `<experiment>_s<seed>`; set `SEEDS="0 1 2 3 4"` for more seeds.
+On one RTX 4060 the whole suite takes under 5 minutes.
 
 To override any config value, use `ARGS`:
 `make fedavg ARGS="--set fl.num_rounds=20 seed=1 name=fedavg_s1"`.
@@ -55,6 +61,27 @@ python -m fedkg.eval.significance outputs/fedavg/predictions.csv outputs/central
 
 To use a real LLM, set `llm.provider` in [configs/explain.yaml](configs/explain.yaml) to
 `anthropic`, `openai` or `ollama` and put the key in `.env`.
+
+## Results
+
+C-MAPSS, trained on FD001–FD003 and tested on the unseen factory FD004. RMSE in cycles, mean ± std over 3 seeds.
+Full tables, significance tests and per-client results are in [results/RESULTS.md](results/RESULTS.md).
+
+| Method | FD004 RMSE | Data exchanged | ε (δ = 1e-5) |
+|---|---|---|---|
+| Local-only (each factory alone) | 48.54 ± 1.02 | none | — |
+| FedAvg | 38.93 ± 2.52 | 14.0 MB of weights | — |
+| FedProx (μ = 0.01) | 37.54 ± 2.43 | 14.0 MB of weights | — |
+| FedAvg + DP (z = 0.1) | 48.42 ± 8.88 | 14.0 MB of weights | 655 |
+| Centralized (pooled raw data) | 28.02 ± 1.89 | 9.5 MB of raw data | — |
+
+- FedAvg beats every local-only model (Wilcoxon p < 1e-4 on per-engine errors) and closes about half of the gap to
+  centralized training. FedProx vs. FedAvg is not significant (p = 0.99).
+- With only 3 clients, client-level DP gives no useful guarantee: z = 0.5 reaches ε ≈ 49 but RMSE 82.
+- The explanation step was run with the offline dummy LLM. With KG facts, explanations name 7.3 KG entities on
+  average versus 2.3 without. The grounding rate is trivially 1.0 because the dummy echoes its prompt.
+
+![Held-out RMSE per round](results/rounds.png)
 
 ## Google Colab
 
