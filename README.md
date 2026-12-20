@@ -46,6 +46,9 @@ make test         # smoke tests on synthetic data
 make results      # everything above over 3 seeds + a DP sweep + explanations, then results/RESULTS.md
 ```
 
+`make deliverables` (after `pip install -r requirements-docs.txt`) rebuilds the figures in `results/figures/`, the slides,
+the report and the discussion guide from `outputs/`, writing them to `../Deliverables/`.
+
 `make results` (`scripts/run_all.sh`) names runs `<experiment>_s<seed>`; set `SEEDS="0 1 2 3 4"` for more seeds.
 On one RTX 4060 the whole suite takes under 5 minutes.
 
