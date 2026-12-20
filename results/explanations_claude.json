@@ -1,0 +1,252 @@
+[
+  {
+    "machine": "FD004-unit-1",
+    "prediction": 68.29630279541016,
+    "y_true": 22.0,
+    "with_kg": {
+      "prompt": "Machine: FD004-unit-1\nModel output: predicted remaining useful life: 68 cycles\nMost deviating signals (z-score vs. this site's normal):\n- s_2: -0.34\n- s_1: -0.33\n- setting_1: +0.33\nMaintenance knowledge-graph facts:\n- component 'LPC' --monitored_by--> sensor 's_2' (LPC outlet temperature T24)\n- component 'fan' --monitored_by--> sensor 's_1' (fan inlet temperature T2)\n- machine 'FD004-unit-1' --has_component--> component 'HPC'\n- machine 'FD004-unit-1' --has_component--> component 'HPT'\n- machine 'FD004-unit-1' --has_component--> component 'LPC'\n- machine 'FD004-unit-1' --has_component--> component 'LPT'\n- machine 'FD004-unit-1' --has_component--> component 'combustor'\n- machine 'FD004-unit-1' --has_component--> component 'fan'\n- component 'HPC' --monitored_by--> sensor 's_11' (HPC outlet static pressure Ps30)\n- component 'HPC' --monitored_by--> sensor 's_14' (corrected core speed NRc)\n- component 'HPC' --monitored_by--> sensor 's_17' (bleed enthalpy htBleed)\n- component 'HPC' --monitored_by--> sensor 's_3' (HPC outlet temperature T30)",
+      "explanation": "**Prediction:** about 68 cycles of remaining useful life.\n\n**What the evidence shows:** All three top deviations are small (|z| \u2264 0.34), well within normal site variation. None of them points to degradation.\n\n- **s_1 (fan inlet temperature T2)** reflects inlet and ambient conditions, not fan wear.\n- **setting_1** is an operating setting, not a health signal.\n- **s_2 (LPC outlet temperature T24)** is slightly *below* normal. That does not match typical LPC deterioration, where outlet temperature tends to rise.\n\nThe evidence does not support a specific failing component. The pattern most likely reflects operating-condition variation rather than a fault.\n\n**Next step:** Before acting, review the trends of the HPC sensors (s_3, s_11, s_14, s_17) over recent cycles to confirm or rule out real degradation.",
+      "grounding": {
+        "entities_named": 9,
+        "supported": 9,
+        "unsupported": 0,
+        "grounding_rate": 1.0
+      }
+    },
+    "without_kg": {
+      "prompt": "Machine: FD004-unit-1\nModel output: predicted remaining useful life: 68 cycles\nMost deviating signals (z-score vs. this site's normal):\n- s_2: -0.34\n- s_1: -0.33\n- setting_1: +0.33",
+      "explanation": "**Prediction:** About 68 cycles of remaining useful life.\n\n**What the evidence shows:** The largest deviations are small, all about \u00b10.3 standard deviations from this site's normal:\n- s_2: \u22120.34\n- s_1: \u22120.33\n- setting_1: +0.33\n\nThese values are within normal variation. None stands out as abnormal. setting_1 is an operating setting, not a health sensor, so it reflects how the unit is being run rather than wear.\n\n**Cause:** The evidence does not point to a specific fault or degrading component. These deviations alone do not explain the 68-cycle estimate. The model may be relying on trends or interactions not shown here.\n\n**Next step:** Review the sensor and RUL-prediction trends over recent cycles, grouped by operating condition, to check whether any signal is drifting consistently before planning an intervention.",
+      "grounding": {
+        "entities_named": 2,
+        "supported": 2,
+        "unsupported": 0,
+        "grounding_rate": 1.0
+      }
+    }
+  },
+  {
+    "machine": "FD004-unit-2",
+    "prediction": 67.16578674316406,
+    "y_true": 39.0,
+    "with_kg": {
+      "prompt": "Machine: FD004-unit-2\nModel output: predicted remaining useful life: 67 cycles\nMost deviating signals (z-score vs. this site's normal):\n- s_9: -0.98\n- s_15: +0.95\n- s_8: -0.92\nMaintenance knowledge-graph facts:\n- component 'HPC' --monitored_by--> sensor 's_9' (physical core speed Nc)\n- component 'fan' --monitored_by--> sensor 's_15' (bypass ratio BPR)\n- component 'fan' --monitored_by--> sensor 's_8' (physical fan speed Nf)\n- machine 'FD004-unit-2' --has_component--> component 'HPC'\n- machine 'FD004-unit-2' --has_component--> component 'HPT'\n- machine 'FD004-unit-2' --has_component--> component 'LPC'\n- machine 'FD004-unit-2' --has_component--> component 'LPT'\n- machine 'FD004-unit-2' --has_component--> component 'combustor'\n- machine 'FD004-unit-2' --has_component--> component 'fan'\n- component 'HPC' --monitored_by--> sensor 's_11' (HPC outlet static pressure Ps30)\n- component 'HPC' --monitored_by--> sensor 's_14' (corrected core speed NRc)\n- component 'HPC' --monitored_by--> sensor 's_17' (bleed enthalpy htBleed)",
+      "explanation": "**Prediction:** About 67 cycles of remaining useful life.\n\n**What the evidence shows:**\n- All deviations are mild, under 1 standard deviation from this site's normal.\n- Two of the three signals map to the **fan**: s_15 (bypass ratio, +0.95) and s_8 (fan speed, \u22120.92).\n- One maps to the **HPC**: s_9 (core speed, \u22120.98).\n\n**Limits:** No deviation is strong enough to confirm a fault. The other HPC sensors (s_11, s_14, s_17) are not among the top deviators, so the HPC link is weakly supported. The fan is the more consistent lead, but no specific cause can be established.\n\n**Next step:** Run a targeted fan inspection (borescope and blade condition check), and trend s_8 and s_15 over the next cycles to see whether the deviation grows.",
+      "grounding": {
+        "entities_named": 8,
+        "supported": 8,
+        "unsupported": 0,
+        "grounding_rate": 1.0
+      }
+    },
+    "without_kg": {
+      "prompt": "Machine: FD004-unit-2\nModel output: predicted remaining useful life: 67 cycles\nMost deviating signals (z-score vs. this site's normal):\n- s_9: -0.98\n- s_15: +0.95\n- s_8: -0.92",
+      "explanation": "**FD004-unit-2: Predicted RUL 67 cycles**\n\n**What the evidence shows:**\nThe three most-deviating signals are all mild, each within about 1 standard deviation of this site's normal:\n- s_9: \u22120.98 (slightly low)\n- s_15: +0.95 (slightly high)\n- s_8: \u22120.92 (slightly low)\n\n**Interpretation:**\nNone of these deviations is strong on its own. A single snapshot does not show what is driving the 67-cycle prediction, and the evidence does not support a specific fault or failure mode. The model may be responding to the combined pattern or to history not shown here.\n\n**Recommended next step:**\nPlot s_8, s_9 and s_15 over the last several dozen cycles. A steady drift would support real degradation. Flat or noisy trends would suggest the prediction needs further review.",
+      "grounding": {
+        "entities_named": 3,
+        "supported": 3,
+        "unsupported": 0,
+        "grounding_rate": 1.0
+      }
+    }
+  },
+  {
+    "machine": "FD004-unit-3",
+    "prediction": 117.25581359863281,
+    "y_true": 107.0,
+    "with_kg": {
+      "prompt": "Machine: FD004-unit-3\nModel output: predicted remaining useful life: 117 cycles\nMost deviating signals (z-score vs. this site's normal):\n- setting_2: -0.20\n- s_16: +0.16\n- s_13: -0.14\nMaintenance knowledge-graph facts:\n- component 'combustor' --monitored_by--> sensor 's_16' (burner fuel-air ratio farB)\n- component 'fan' --monitored_by--> sensor 's_13' (corrected fan speed NRf)\n- machine 'FD004-unit-3' --has_component--> component 'HPC'\n- machine 'FD004-unit-3' --has_component--> component 'HPT'\n- machine 'FD004-unit-3' --has_component--> component 'LPC'\n- machine 'FD004-unit-3' --has_component--> component 'LPT'\n- machine 'FD004-unit-3' --has_component--> component 'combustor'\n- machine 'FD004-unit-3' --has_component--> component 'fan'\n- component 'HPC' --monitored_by--> sensor 's_11' (HPC outlet static pressure Ps30)\n- component 'HPC' --monitored_by--> sensor 's_14' (corrected core speed NRc)\n- component 'HPC' --monitored_by--> sensor 's_17' (bleed enthalpy htBleed)\n- component 'HPC' --monitored_by--> sensor 's_3' (HPC outlet temperature T30)",
+      "explanation": "**Prediction:** About 117 cycles of remaining useful life. The evidence points to no active fault.\n\n**Signals:** All deviations are very small (|z| \u2264 0.20), well within normal variation for this site.\n- **setting_2 (-0.20):** This is an operating condition, not a health sensor, so it says nothing about degradation.\n- **s_16 (+0.16):** Combustor fuel-air ratio, slightly high but negligible.\n- **s_13 (-0.14):** Fan corrected speed, slightly low but negligible.\n\n**Cause:** The evidence does not support any degrading component. No signal is clearly abnormal, and the HPC sensors (s_3, s_11, s_14, s_17) are not flagged.\n\n**Next step:** Continue routine scheduled monitoring. Re-check the RUL trend and s_16/s_13 at the next inspection interval. Escalate only if deviations grow consistently.",
+      "grounding": {
+        "entities_named": 9,
+        "supported": 9,
+        "unsupported": 0,
+        "grounding_rate": 1.0
+      }
+    },
+    "without_kg": {
+      "prompt": "Machine: FD004-unit-3\nModel output: predicted remaining useful life: 117 cycles\nMost deviating signals (z-score vs. this site's normal):\n- setting_2: -0.20\n- s_16: +0.16\n- s_13: -0.14",
+      "explanation": "**Explanation of prediction (FD004-unit-3)**\n\nThe predicted remaining useful life of **117 cycles** points to a unit in relatively healthy condition. The evidence supports this.\n\n- **No meaningful deviations:** All listed signals are within \u00b10.20 standard deviations of this site's normal, which is well inside typical variation.\n- **setting_2 (-0.20):** This is an operating-condition setting, not a health indicator, so it does not suggest wear.\n- **s_16 (+0.16) and s_13 (-0.14):** These shifts are too small to show degradation.\n\n**Cause:** The evidence does not support any specific fault or degradation cause.\n\n**Recommended next step:** Keep the normal maintenance schedule and continue routine monitoring. Re-check the RUL trend at the next scheduled inspection, and escalate only if the deviations grow.",
+      "grounding": {
+        "entities_named": 2,
+        "supported": 2,
+        "unsupported": 0,
+        "grounding_rate": 1.0
+      }
+    }
+  },
+  {
+    "machine": "FD004-unit-4",
+    "prediction": 113.63241577148438,
+    "y_true": 75.0,
+    "with_kg": {
+      "prompt": "Machine: FD004-unit-4\nModel output: predicted remaining useful life: 114 cycles\nMost deviating signals (z-score vs. this site's normal):\n- s_14: -0.90\n- s_15: +0.76\n- s_11: -0.70\nMaintenance knowledge-graph facts:\n- component 'HPC' --monitored_by--> sensor 's_11' (HPC outlet static pressure Ps30)\n- component 'HPC' --monitored_by--> sensor 's_14' (corrected core speed NRc)\n- component 'fan' --monitored_by--> sensor 's_15' (bypass ratio BPR)\n- machine 'FD004-unit-4' --has_component--> component 'HPC'\n- machine 'FD004-unit-4' --has_component--> component 'HPT'\n- machine 'FD004-unit-4' --has_component--> component 'LPC'\n- machine 'FD004-unit-4' --has_component--> component 'LPT'\n- machine 'FD004-unit-4' --has_component--> component 'combustor'\n- machine 'FD004-unit-4' --has_component--> component 'fan'\n- component 'HPC' --monitored_by--> sensor 's_17' (bleed enthalpy htBleed)\n- component 'HPC' --monitored_by--> sensor 's_3' (HPC outlet temperature T30)\n- component 'HPC' --monitored_by--> sensor 's_7' (HPC outlet pressure P30)",
+      "explanation": "**Prediction:** About 114 cycles of remaining useful life. This suggests no imminent failure.\n\n**What the evidence shows:**\n- Two of the three most deviating signals map to the HPC: s_14 (corrected core speed, \u22120.90) and s_11 (HPC outlet static pressure, \u22120.70).\n- s_15 (bypass ratio, +0.76) maps to the fan.\n- All deviations are under 1 standard deviation from this site's normal. They are mild and within typical variation.\n\n**What it does not show:** These small shifts do not support a specific fault or degradation cause in the HPC or fan. The other HPC sensors (s_3, s_7, s_17) are not reported as deviating.\n\n**Next step:** Trend s_11 and s_14 over the coming cycles alongside s_3, s_7 and s_17. If the HPC drift persists, schedule a borescope inspection.",
+      "grounding": {
+        "entities_named": 8,
+        "supported": 8,
+        "unsupported": 0,
+        "grounding_rate": 1.0
+      }
+    },
+    "without_kg": {
+      "prompt": "Machine: FD004-unit-4\nModel output: predicted remaining useful life: 114 cycles\nMost deviating signals (z-score vs. this site's normal):\n- s_14: -0.90\n- s_15: +0.76\n- s_11: -0.70",
+      "explanation": "**Prediction:** About 114 cycles of remaining useful life. This suggests no urgent degradation.\n\n**What the evidence shows:**\n- All three most-deviating signals are within about 1 standard deviation of this site's normal (s_14: \u22120.90, s_15: +0.76, s_11: \u22120.70).\n- These are mild deviations. Readings like these commonly occur during normal operation.\n\n**What the evidence does not show:**\n- It does not point to a specific fault or failing component.\n- It provides no trend history, so we cannot tell whether these signals are drifting or just fluctuating.\n\n**Recommended next step:**\nKeep the unit in service on its routine schedule. Trend s_14, s_15 and s_11 over the next inspection interval, and flag the unit for review if any of them moves beyond \u00b12\u03c3 or keeps drifting in one direction.",
+      "grounding": {
+        "entities_named": 3,
+        "supported": 3,
+        "unsupported": 0,
+        "grounding_rate": 1.0
+      }
+    }
+  },
+  {
+    "machine": "FD004-unit-5",
+    "prediction": 34.81950378417969,
+    "y_true": 125.0,
+    "with_kg": {
+      "prompt": "Machine: FD004-unit-5\nModel output: predicted remaining useful life: 35 cycles\nMost deviating signals (z-score vs. this site's normal):\n- setting_2: -0.20\n- s_16: +0.16\n- s_13: -0.14\nMaintenance knowledge-graph facts:\n- component 'combustor' --monitored_by--> sensor 's_16' (burner fuel-air ratio farB)\n- component 'fan' --monitored_by--> sensor 's_13' (corrected fan speed NRf)\n- machine 'FD004-unit-5' --has_component--> component 'HPC'\n- machine 'FD004-unit-5' --has_component--> component 'HPT'\n- machine 'FD004-unit-5' --has_component--> component 'LPC'\n- machine 'FD004-unit-5' --has_component--> component 'LPT'\n- machine 'FD004-unit-5' --has_component--> component 'combustor'\n- machine 'FD004-unit-5' --has_component--> component 'fan'\n- component 'HPC' --monitored_by--> sensor 's_11' (HPC outlet static pressure Ps30)\n- component 'HPC' --monitored_by--> sensor 's_14' (corrected core speed NRc)\n- component 'HPC' --monitored_by--> sensor 's_17' (bleed enthalpy htBleed)\n- component 'HPC' --monitored_by--> sensor 's_3' (HPC outlet temperature T30)",
+      "explanation": "**Explanation:** The model predicts 35 cycles of remaining useful life, but the evidence does not explain why.\n\n- All deviations are very small (|z| \u2264 0.20), well within normal variation for this site.\n- **setting_2 (\u22120.20)** is an operating condition, not a health sensor. It reflects how the unit was run, not degradation.\n- **s_16 (+0.16)** relates to the combustor fuel-air ratio, and **s_13 (\u22120.14)** to fan speed. Both shifts are too small to show a combustor or fan fault.\n- The sensors linked to HPC degradation (s_3, s_11, s_14, s_17) are not among the deviating signals.\n\nSo no component can be identified as the cause from this data.\n\n**Next step:** Review the full s_3, s_11, s_14 and s_17 trends over recent cycles, normalised by operating condition, before scheduling any intervention.",
+      "grounding": {
+        "entities_named": 10,
+        "supported": 9,
+        "unsupported": 1,
+        "grounding_rate": 0.9
+      }
+    },
+    "without_kg": {
+      "prompt": "Machine: FD004-unit-5\nModel output: predicted remaining useful life: 35 cycles\nMost deviating signals (z-score vs. this site's normal):\n- setting_2: -0.20\n- s_16: +0.16\n- s_13: -0.14",
+      "explanation": "**Prediction:** about 35 cycles of remaining useful life for FD004-unit-5.\n\n**What the evidence shows:** The listed deviations are all very small (|z| \u2264 0.20), well within normal variation for this site.\n- **setting_2 (\u22120.20):** an operating setting, not a health signal, so it does not indicate degradation.\n- **s_16 (+0.16) and s_13 (\u22120.14):** negligible shifts.\n\n**Conclusion:** This evidence does not explain a short remaining life. The cause of the 35-cycle prediction cannot be identified from these signals. The model may be relying on trends over time, interactions between signals, or how readings are normalized across operating conditions, none of which this snapshot shows.\n\n**Next step:** Review this unit's full sensor trend history, normalized per operating condition, to confirm or refute degradation before scheduling an intervention.",
+      "grounding": {
+        "entities_named": 2,
+        "supported": 2,
+        "unsupported": 0,
+        "grounding_rate": 1.0
+      }
+    }
+  },
+  {
+    "machine": "FD004-unit-6",
+    "prediction": 81.31021118164062,
+    "y_true": 78.0,
+    "with_kg": {
+      "prompt": "Machine: FD004-unit-6\nModel output: predicted remaining useful life: 81 cycles\nMost deviating signals (z-score vs. this site's normal):\n- setting_1: +0.56\n- s_1: -0.46\n- s_5: -0.46\nMaintenance knowledge-graph facts:\n- component 'fan' --monitored_by--> sensor 's_1' (fan inlet temperature T2)\n- component 'fan' --monitored_by--> sensor 's_5' (fan inlet pressure P2)\n- machine 'FD004-unit-6' --has_component--> component 'HPC'\n- machine 'FD004-unit-6' --has_component--> component 'HPT'\n- machine 'FD004-unit-6' --has_component--> component 'LPC'\n- machine 'FD004-unit-6' --has_component--> component 'LPT'\n- machine 'FD004-unit-6' --has_component--> component 'combustor'\n- machine 'FD004-unit-6' --has_component--> component 'fan'\n- component 'HPC' --monitored_by--> sensor 's_11' (HPC outlet static pressure Ps30)\n- component 'HPC' --monitored_by--> sensor 's_14' (corrected core speed NRc)\n- component 'HPC' --monitored_by--> sensor 's_17' (bleed enthalpy htBleed)\n- component 'HPC' --monitored_by--> sensor 's_3' (HPC outlet temperature T30)",
+      "explanation": "**Explanation:** The model predicts about 81 cycles of remaining useful life. The evidence does **not** point to a specific degrading component:\n\n- All deviations are small (|z| < 0.6, within normal scatter).\n- `setting_1` is an operating setting, not a health signal.\n- `s_1` (T2) and `s_5` (P2) are linked to the fan in the knowledge graph, but they measure fan *inlet* conditions. Their joint drop, alongside the `setting_1` shift, most likely reflects a different operating regime rather than fan wear.\n- No degradation-sensitive HPC sensors (`s_3`, `s_11`, `s_14`, `s_17`) appear among the deviating signals.\n\n**Next step:** Normalize the sensors by operating condition, then review the HPC sensor trends (`s_3`, `s_11`, `s_17`) over recent cycles before scheduling any inspection.",
+      "grounding": {
+        "entities_named": 8,
+        "supported": 8,
+        "unsupported": 0,
+        "grounding_rate": 1.0
+      }
+    },
+    "without_kg": {
+      "prompt": "Machine: FD004-unit-6\nModel output: predicted remaining useful life: 81 cycles\nMost deviating signals (z-score vs. this site's normal):\n- setting_1: +0.56\n- s_1: -0.46\n- s_5: -0.46",
+      "explanation": "**Explanation of prediction (RUL \u2248 81 cycles)**\n\nThe listed deviations are all small, well under one standard deviation from this site's normal:\n\n- **setting_1 (+0.56):** an operating condition, not a health sensor. It reflects how the engine was run, not degradation.\n- **s_1 (\u22120.46) and s_5 (\u22120.46):** mild and within typical variation.\n\n**Interpretation:** This evidence does not point to a specific fault or degrading component. The deviations do not explain why the model chose 81 cycles. That figure likely comes from patterns not shown here, such as signal trends over time.\n\n**Recommended next step:** Pull the full time-series trend for all sensors on unit 6, normalized per operating condition, and check for sustained drift before scheduling any inspection.",
+      "grounding": {
+        "entities_named": 2,
+        "supported": 2,
+        "unsupported": 0,
+        "grounding_rate": 1.0
+      }
+    }
+  },
+  {
+    "machine": "FD004-unit-7",
+    "prediction": 32.30562210083008,
+    "y_true": 94.0,
+    "with_kg": {
+      "prompt": "Machine: FD004-unit-7\nModel output: predicted remaining useful life: 32 cycles\nMost deviating signals (z-score vs. this site's normal):\n- s_11: +0.47\n- s_18: +0.44\n- s_8: +0.44\nMaintenance knowledge-graph facts:\n- component 'HPC' --monitored_by--> sensor 's_11' (HPC outlet static pressure Ps30)\n- component 'fan' --monitored_by--> sensor 's_18' (demanded fan speed)\n- component 'fan' --monitored_by--> sensor 's_8' (physical fan speed Nf)\n- machine 'FD004-unit-7' --has_component--> component 'HPC'\n- machine 'FD004-unit-7' --has_component--> component 'HPT'\n- machine 'FD004-unit-7' --has_component--> component 'LPC'\n- machine 'FD004-unit-7' --has_component--> component 'LPT'\n- machine 'FD004-unit-7' --has_component--> component 'combustor'\n- machine 'FD004-unit-7' --has_component--> component 'fan'\n- component 'HPC' --monitored_by--> sensor 's_14' (corrected core speed NRc)\n- component 'HPC' --monitored_by--> sensor 's_17' (bleed enthalpy htBleed)\n- component 'HPC' --monitored_by--> sensor 's_3' (HPC outlet temperature T30)",
+      "explanation": "**Explanation:** The model predicts 32 cycles of remaining useful life, but the listed signals don't explain that. All three deviations are small, under 0.5 standard deviations from this site's normal:\n\n- s_11 (HPC outlet pressure Ps30): +0.47\n- s_18 (demanded fan speed): +0.44\n- s_8 (physical fan speed Nf): +0.44\n\nThese values are within typical variation. Also, s_18 is a demanded setpoint, so it reflects control input rather than component health.\n\n**Conclusion:** The evidence does not support a specific failing component. A mild HPC or fan link is possible but unconfirmed.\n\n**Next step:** Review trends of the other HPC sensors (s_3, s_14, s_17) for this unit. If they also show drift, schedule an HPC borescope inspection.",
+      "grounding": {
+        "entities_named": 8,
+        "supported": 8,
+        "unsupported": 0,
+        "grounding_rate": 1.0
+      }
+    },
+    "without_kg": {
+      "prompt": "Machine: FD004-unit-7\nModel output: predicted remaining useful life: 32 cycles\nMost deviating signals (z-score vs. this site's normal):\n- s_11: +0.47\n- s_18: +0.44\n- s_8: +0.44",
+      "explanation": "**Interpretation**\n\nThe model predicts about **32 cycles** of remaining useful life, but the listed signals do not clearly explain that prediction.\n\n- The largest deviations are s_11 (+0.47), s_18 (+0.44) and s_8 (+0.44).\n- All three are **under half a standard deviation** from this site's normal, which is well within typical variation.\n- None stands out from the others.\n\nThis evidence does **not support identifying a specific degradation cause or component.** The prediction may come from gradual trends, interactions between signals, or operating-condition effects not shown here. Treat it as unconfirmed.\n\n**Recommended next step**\n\nPull the trend history of s_11, s_8 and s_18 over the last 50+ cycles, normalized by operating condition. Check for sustained drift before scheduling any physical inspection.",
+      "grounding": {
+        "entities_named": 3,
+        "supported": 3,
+        "unsupported": 0,
+        "grounding_rate": 1.0
+      }
+    }
+  },
+  {
+    "machine": "FD004-unit-8",
+    "prediction": 13.506617546081543,
+    "y_true": 14.0,
+    "with_kg": {
+      "prompt": "Machine: FD004-unit-8\nModel output: predicted remaining useful life: 14 cycles\nMost deviating signals (z-score vs. this site's normal):\n- s_16: +0.59\n- s_1: +0.37\n- s_5: +0.31\nMaintenance knowledge-graph facts:\n- component 'combustor' --monitored_by--> sensor 's_16' (burner fuel-air ratio farB)\n- component 'fan' --monitored_by--> sensor 's_1' (fan inlet temperature T2)\n- component 'fan' --monitored_by--> sensor 's_5' (fan inlet pressure P2)\n- machine 'FD004-unit-8' --has_component--> component 'HPC'\n- machine 'FD004-unit-8' --has_component--> component 'HPT'\n- machine 'FD004-unit-8' --has_component--> component 'LPC'\n- machine 'FD004-unit-8' --has_component--> component 'LPT'\n- machine 'FD004-unit-8' --has_component--> component 'combustor'\n- machine 'FD004-unit-8' --has_component--> component 'fan'\n- component 'HPC' --monitored_by--> sensor 's_11' (HPC outlet static pressure Ps30)\n- component 'HPC' --monitored_by--> sensor 's_14' (corrected core speed NRc)\n- component 'HPC' --monitored_by--> sensor 's_17' (bleed enthalpy htBleed)",
+      "explanation": "**Explanation: FD004-unit-8 (predicted RUL: 14 cycles)**\n\nThe evidence does not explain this prediction. All three top deviations are small (z \u2264 +0.59), within normal variation for this site.\n\n- **s_16 (combustor fuel-air ratio, +0.59):** a mild rise, not a clear fault signature.\n- **s_1 and s_5 (fan inlet temperature and pressure, +0.37 and +0.31):** these mostly reflect inlet and operating conditions, not fan wear.\n\nThe HPC sensors listed in the graph (s_11, s_14, s_17) are not among the top deviations, so no component can be identified as the cause.\n\n**Recommended next step:** Review the full multi-cycle trend for all sensors, especially the HPC sensors s_11, s_14 and s_17, and check whether the model normalised for operating condition. This will show whether the 14-cycle RUL reflects real degradation or a data or normalisation artefact before you commit to an inspection.",
+      "grounding": {
+        "entities_named": 9,
+        "supported": 9,
+        "unsupported": 0,
+        "grounding_rate": 1.0
+      }
+    },
+    "without_kg": {
+      "prompt": "Machine: FD004-unit-8\nModel output: predicted remaining useful life: 14 cycles\nMost deviating signals (z-score vs. this site's normal):\n- s_16: +0.59\n- s_1: +0.37\n- s_5: +0.31",
+      "explanation": "**Explanation for FD004-unit-8 (predicted RUL: 14 cycles)**\n\nThe listed signals do not explain this low prediction. All three deviations are small:\n\n- s_16: +0.59\n- s_1: +0.37\n- s_5: +0.31\n\nEach is well under one standard deviation from this site's normal. That is within typical variation and does not point to any specific degradation mode. The model may be relying on trends over time or on combinations of signals that this summary does not show. It is also possible that the prediction is unreliable for this unit.\n\n**Recommended next step:** Before acting on the 14-cycle estimate, schedule a direct condition inspection, such as a borescope check, to confirm or rule out degradation. The current evidence does not justify either an immediate removal or dismissing the warning.",
+      "grounding": {
+        "entities_named": 3,
+        "supported": 3,
+        "unsupported": 0,
+        "grounding_rate": 1.0
+      }
+    }
+  },
+  {
+    "machine": "FD004-unit-9",
+    "prediction": 88.37599182128906,
+    "y_true": 99.0,
+    "with_kg": {
+      "prompt": "Machine: FD004-unit-9\nModel output: predicted remaining useful life: 88 cycles\nMost deviating signals (z-score vs. this site's normal):\n- s_16: -0.69\n- setting_2: +0.69\n- setting_1: +0.43\nMaintenance knowledge-graph facts:\n- component 'combustor' --monitored_by--> sensor 's_16' (burner fuel-air ratio farB)\n- machine 'FD004-unit-9' --has_component--> component 'HPC'\n- machine 'FD004-unit-9' --has_component--> component 'HPT'\n- machine 'FD004-unit-9' --has_component--> component 'LPC'\n- machine 'FD004-unit-9' --has_component--> component 'LPT'\n- machine 'FD004-unit-9' --has_component--> component 'combustor'\n- machine 'FD004-unit-9' --has_component--> component 'fan'\n- component 'HPC' --monitored_by--> sensor 's_11' (HPC outlet static pressure Ps30)\n- component 'HPC' --monitored_by--> sensor 's_14' (corrected core speed NRc)\n- component 'HPC' --monitored_by--> sensor 's_17' (bleed enthalpy htBleed)\n- component 'HPC' --monitored_by--> sensor 's_3' (HPC outlet temperature T30)\n- component 'HPC' --monitored_by--> sensor 's_7' (HPC outlet pressure P30)",
+      "explanation": "**Prediction:** 88 cycles remaining useful life.\n\n**What the evidence shows:**\n- All deviations are small (|z| < 1), so none is a strong anomaly.\n- **s_16 (burner fuel-air ratio, farB)** is slightly low (\u22120.69). The knowledge graph links it to the **combustor**, but this is not enough to show a combustor fault.\n- **setting_1 and setting_2** are slightly elevated. These are operating conditions, not component health signals. They suggest the unit is running in an atypical regime, which may partly explain the s_16 shift.\n- No HPC, HPT, LPC, LPT or fan sensors appear among the deviations.\n\n**Conclusion:** The evidence does not support a specific failing component.\n\n**Recommended next step:** Trend s_16 over recent cycles, normalized for operating condition, to check whether the farB shift persists independently of settings.",
+      "grounding": {
+        "entities_named": 7,
+        "supported": 7,
+        "unsupported": 0,
+        "grounding_rate": 1.0
+      }
+    },
+    "without_kg": {
+      "prompt": "Machine: FD004-unit-9\nModel output: predicted remaining useful life: 88 cycles\nMost deviating signals (z-score vs. this site's normal):\n- s_16: -0.69\n- setting_2: +0.69\n- setting_1: +0.43",
+      "explanation": "**FD004-unit-9: Predicted RUL 88 cycles**\n\n**What the evidence shows**\n- All deviations are small, within \u00b10.7 standard deviations of this site's normal. None is a strong anomaly.\n- **setting_1 and setting_2** describe operating conditions, not engine health. These deviations likely reflect the unit running at a less common operating point (FD004 has six). They do not indicate degradation.\n- **s_16 (-0.69)** is the only sensor deviation. It is modest, and a single snapshot cannot show a degradation trend.\n\n**Conclusion**\nThe evidence does not support a specific failure cause or fault mode. The prediction is not clearly explained by these signals.\n\n**Recommended next step**\nPull the last 20\u201330 cycles of sensor data and check whether s_16 and the key degradation sensors are trending, after normalizing for operating condition.",
+      "grounding": {
+        "entities_named": 1,
+        "supported": 1,
+        "unsupported": 0,
+        "grounding_rate": 1.0
+      }
+    }
+  },
+  {
+    "machine": "FD004-unit-10",
+    "prediction": 32.664405822753906,
+    "y_true": 125.0,
+    "with_kg": {
+      "prompt": "Machine: FD004-unit-10\nModel output: predicted remaining useful life: 33 cycles\nMost deviating signals (z-score vs. this site's normal):\n- s_20: +0.86\n- s_7: +0.85\n- s_12: +0.85\nMaintenance knowledge-graph facts:\n- component 'HPC' --monitored_by--> sensor 's_7' (HPC outlet pressure P30)\n- component 'HPT' --monitored_by--> sensor 's_20' (HPT coolant bleed W31)\n- component 'combustor' --monitored_by--> sensor 's_12' (fuel flow / Ps30 ratio phi)\n- machine 'FD004-unit-10' --has_component--> component 'HPC'\n- machine 'FD004-unit-10' --has_component--> component 'HPT'\n- machine 'FD004-unit-10' --has_component--> component 'LPC'\n- machine 'FD004-unit-10' --has_component--> component 'LPT'\n- machine 'FD004-unit-10' --has_component--> component 'combustor'\n- machine 'FD004-unit-10' --has_component--> component 'fan'\n- component 'HPC' --monitored_by--> sensor 's_11' (HPC outlet static pressure Ps30)\n- component 'HPC' --monitored_by--> sensor 's_14' (corrected core speed NRc)\n- component 'HPC' --monitored_by--> sensor 's_17' (bleed enthalpy htBleed)",
+      "explanation": "**Prediction:** About 33 cycles of remaining useful life.\n\n**What the evidence shows:** The three most deviating signals are only mildly elevated, all under one standard deviation from this site's normal:\n- s_20 (HPT coolant bleed): +0.86\n- s_7 (HPC outlet pressure): +0.85\n- s_12 (combustor fuel-flow ratio): +0.85\n\nThese map to three different components (HPT, HPC, combustor). The other HPC sensors (s_11, s_14, s_17) are not listed as deviating.\n\n**Root cause:** The evidence does not support a specific failing component. The deviations are small and spread across the hot section, which suggests general degradation but not a localized fault.\n\n**Recommended next step:** Pull the recent trend history for s_7, s_12, s_20 and s_11 to see whether any are drifting before scheduling an inspection.",
+      "grounding": {
+        "entities_named": 9,
+        "supported": 9,
+        "unsupported": 0,
+        "grounding_rate": 1.0
+      }
+    },
+    "without_kg": {
+      "prompt": "Machine: FD004-unit-10\nModel output: predicted remaining useful life: 33 cycles\nMost deviating signals (z-score vs. this site's normal):\n- s_20: +0.86\n- s_7: +0.85\n- s_12: +0.85",
+      "explanation": "**Prediction:** About 33 cycles of remaining useful life.\n\n**What the evidence shows:** Three signals sit above this site's normal: s_20 (+0.86), s_7 (+0.85) and s_12 (+0.85). All three are under one standard deviation, so each is only a mild deviation.\n\n**What it does not show:** The evidence does not identify a cause. Mild, similar shifts across three signals could reflect wear, a change in operating conditions or sensor offset. No single signal is strongly anomalous, so the 33-cycle estimate probably comes from the combined pattern or trend rather than one clear fault.\n\n**Next step:** Check these three signals against the logged operating conditions over recent cycles. If the shift persists under the same conditions, schedule a borescope inspection of the compressor and turbine sections.",
+      "grounding": {
+        "entities_named": 3,
+        "supported": 3,
+        "unsupported": 0,
+        "grounding_rate": 1.0
+      }
+    }
+  }
+]

@@ -1,5 +1,7 @@
 """Collect outputs/<experiment>_s<seed>/metrics.json into results/RESULTS.md, summary.csv and rounds.png.
 
+Runs named azure_<experiment>_s<seed> go into a separate Azure PdM section.
+
     python scripts/summarize_results.py
 """
 
@@ -25,14 +27,16 @@ def load_runs() -> dict[str, list[dict]]:
     return runs
 
 
-def fmt(xs) -> str:
+def fmt(xs, d: int = 2) -> str:
     xs = np.asarray(xs, float)
-    return f"{xs.mean():.2f} ± {xs.std(ddof=1):.2f}" if len(xs) > 1 else f"{xs.mean():.2f}"
+    return f"{xs.mean():.{d}f} ± {xs.std(ddof=1):.{d}f}" if len(xs) > 1 else f"{xs.mean():.{d}f}"
 
 
 def main() -> None:
     RES.mkdir(exist_ok=True)
     runs = load_runs()
+    azure = {k[len("azure_"):]: v for k, v in runs.items() if k.startswith("azure_")}
+    runs = {k: v for k, v in runs.items() if not k.startswith("azure_")}
     exps = [e for e in ORDER if e in runs] + sorted(set(runs) - set(ORDER))
 
     rows, lines = [], ["# Results — C-MAPSS, held-out factory FD004", ""]
@@ -83,8 +87,52 @@ def main() -> None:
 
     _plot_rounds(runs, [e for e in exps if runs[e][0].get("rounds")])
     lines += ["", "![Held-out RMSE per round](rounds.png)", ""]
+    if azure:
+        lines += _azure_section(azure)
+    lines += _explain_section()
     (RES / "RESULTS.md").write_text("\n".join(lines))
     print("\n".join(lines))
+
+
+def _explain_section() -> list[str]:
+    """One row per explanation run (outputs/explain*/metrics.json) and KG mode."""
+    runs = sorted(OUT.glob("explain*/metrics.json"))
+    if not runs:
+        return []
+    lines = ["# Explanations — KG grounding check", "",
+             "Mean per explanation. `unsupported` = KG entities named that were not in the prompt (hallucination proxy).", "",
+             "| Run | LLM | Units | KG facts | Entities named | Supported | Unsupported | Grounding rate |",
+             "|---|---|---|---|---|---|---|---|"]
+    for path in runs:
+        m = json.loads(path.read_text())
+        llm = m["llm"]["provider"] + (f" ({m['llm']['model']})" if m["llm"]["provider"] != "dummy" else "")
+        for mode, label in (("with_kg", "yes"), ("without_kg", "no")):
+            g = m["grounding"][mode]
+            lines.append(f"| {m['experiment']} | {llm} | {m['n_explained']} | {label} | {g['entities_named']:.1f} | "
+                         f"{g['supported']:.1f} | {g['unsupported']:.1f} | {g['grounding_rate']:.2f} |")
+    return lines + ["", "The dummy LLM echoes its prompt, so its grounding rate is 1.0 by construction.", ""]
+
+
+def _azure_section(runs: dict) -> list[str]:
+    """Azure PdM: failure within 24 h, held-out machine model. Higher F1 / PR-AUC is better."""
+    exps = [e for e in ORDER if e in runs] + sorted(set(runs) - set(ORDER))
+    first = runs[exps[0]][0]
+    held = first.get("heldout_client", "the held-out model")
+    lines = [f"# Results — Azure PdM, held-out machine model ({held})", "",
+             "Failure within the next 24 h. Mean ± std over seeds; F1 and PR-AUC: higher is better.", "",
+             "| Experiment | Seeds | F1 | PR-AUC | Positive rate | Communication (MB) |", "|---|---|---|---|---|---|"]
+    for e in exps:
+        rs = runs[e]
+        h = lambda k: [r["heldout"][k] for r in rs]
+        lines.append(f"| {e} | {len(rs)} | {fmt(h('f1'), 3)} | {fmt(h('pr_auc'), 3)} | {np.mean(h('positive_rate')):.4f} | "
+                     f"{np.mean([r['comm_cost']['total_mb'] for r in rs]):.2f} |")
+    if "local" in runs and runs["local"][0].get("per_client"):
+        lines += ["", "Local-only models, per client (held-out F1 / own-test F1):", "", "| Client | held-out F1 | own test F1 |",
+                  "|---|---|---|"]
+        for c in runs["local"][0]["per_client"]:
+            lines.append(f"| {c} | {fmt([r['per_client'][c]['heldout']['f1'] for r in runs['local']], 3)} | "
+                         f"{fmt([r['per_client'][c]['own_test']['f1'] for r in runs['local']], 3)} |")
+    return lines + [""]
 
 
 def _plot_rounds(runs: dict, exps: list[str]) -> None:

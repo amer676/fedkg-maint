@@ -32,3 +32,35 @@ Mean ± std over seeds. RMSE / NASA score: lower is better. Communication = tota
 | FD003 | 53.16 ± 1.41 | 14.95 ± 0.68 |
 
 ![Held-out RMSE per round](rounds.png)
+
+# Results — Azure PdM, held-out machine model (model4)
+
+Failure within the next 24 h. Mean ± std over seeds; F1 and PR-AUC: higher is better.
+
+| Experiment | Seeds | F1 | PR-AUC | Positive rate | Communication (MB) |
+|---|---|---|---|---|---|
+| local | 3 | 0.866 ± 0.008 | 0.943 ± 0.010 | 0.0147 | 0.00 |
+| centralized | 3 | 0.883 ± 0.004 | 0.958 ± 0.006 | 0.0147 | 17.16 |
+| fedavg | 3 | 0.887 ± 0.003 | 0.975 ± 0.004 | 0.0147 | 13.10 |
+| fedprox | 3 | 0.841 ± 0.016 | 0.934 ± 0.021 | 0.0147 | 13.10 |
+
+Local-only models, per client (held-out F1 / own-test F1):
+
+| Client | held-out F1 | own test F1 |
+|---|---|---|
+| model1 | 0.832 ± 0.018 | 0.911 ± 0.004 |
+| model2 | 0.870 ± 0.006 | 0.905 ± 0.007 |
+| model3 | 0.896 ± 0.005 | 0.927 ± 0.005 |
+
+# Explanations — KG grounding check
+
+Mean per explanation. `unsupported` = KG entities named that were not in the prompt (hallucination proxy).
+
+| Run | LLM | Units | KG facts | Entities named | Supported | Unsupported | Grounding rate |
+|---|---|---|---|---|---|---|---|
+| explain | dummy | 3 | yes | 7.3 | 7.3 | 0.0 | 1.00 |
+| explain | dummy | 3 | no | 2.3 | 2.3 | 0.0 | 1.00 |
+| explain_claude | anthropic (claude-opus-5-5) | 10 | yes | 8.5 | 8.4 | 0.1 | 0.99 |
+| explain_claude | anthropic (claude-opus-5-5) | 10 | no | 2.4 | 2.4 | 0.0 | 1.00 |
+
+The dummy LLM echoes its prompt, so its grounding rate is 1.0 by construction.

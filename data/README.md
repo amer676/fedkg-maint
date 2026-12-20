@@ -15,14 +15,14 @@ The script tries two sources in order and writes `train_FD00x.txt`, `test_FD00x.
    (`https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip`).
    As of December 2026 it returns HTTP 403.
 2. The Kaggle mirror [`behrad3d/nasa-cmaps`](https://www.kaggle.com/datasets/behrad3d/nasa-cmaps).
-   This needs Kaggle credentials (see below) and has not been tested here.
+   This needs Kaggle credentials (see below).
 
 If both fail, copy the 12 files into `data/raw/cmapss/` by hand from any copy of the dataset,
 for example from another machine that already has them.
 
 ## Microsoft Azure Predictive Maintenance (Kaggle)
 
-Dataset: <https://www.kaggle.com/datasets/arnabbiswas1/microsoft-azurepredictive-maintenance>
+Dataset: <https://www.kaggle.com/datasets/arnabbiswas1/microsoft-azure-predictive-maintenance>
 
 1. Log in to kaggle.com and open Settings → API.
 2. Provide credentials in one of these ways (the client prints the current options when it fails):

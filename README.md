@@ -12,8 +12,8 @@ One privacy mechanism is included: differential privacy on client updates.
 | Privacy | central DP: server-side clipping + Gaussian noise, with an ε accountant | **runs** (Opacus DP-SGD helper is included but not wired in) |
 | Metrics | RMSE, NASA score, F1, PR-AUC, communication cost, paired significance tests | **runs** |
 | KG | shared schema, one local graph per client, retrieval of nearby facts | minimal working version |
-| LLM explanations | explanations with vs. without KG facts, scored by an automatic KG grounding check; providers: Anthropic, OpenAI-compatible (incl. Ollama), dummy | **runs** (reported results use the offline dummy model) |
-| Azure PdM (failure within 24 h classification) | loader, labels, per-model clients, KG | written; **only tested on synthetic data so far** (Kaggle credentials needed) |
+| LLM explanations | explanations with vs. without KG facts, scored by an automatic KG grounding check; providers: Anthropic, OpenAI-compatible (incl. Ollama), dummy | **runs** (reported with Claude Opus 5.5 and the offline dummy) |
+| Azure PdM (failure within 24 h classification) | loader, labels, per-model clients, KG | **runs** on the real data (Kaggle credentials needed to download) |
 | Transformer model | small encoder | untuned |
 
 ## Setup
@@ -78,8 +78,21 @@ Full tables, significance tests and per-client results are in [results/RESULTS.m
 - FedAvg beats every local-only model (Wilcoxon p < 1e-4 on per-engine errors) and closes about half of the gap to
   centralized training. FedProx vs. FedAvg is not significant (p = 0.99).
 - With only 3 clients, client-level DP gives no useful guarantee: z = 0.5 reaches ε ≈ 49 but RMSE 82.
-- The explanation step was run with the offline dummy LLM. With KG facts, explanations name 7.3 KG entities on
-  average versus 2.3 without. The grounding rate is trivially 1.0 because the dummy echoes its prompt.
+
+**Azure PdM** (failure within the next 24 h, held-out machine model `model4`, 1.5% positive windows, 3 seeds):
+
+| Method | F1 | PR-AUC | Data exchanged |
+|---|---|---|---|
+| Local-only (avg of 3 models) | 0.866 ± 0.008 | 0.943 ± 0.010 | none |
+| FedAvg | 0.887 ± 0.003 | 0.975 ± 0.004 | 13.1 MB of weights |
+| FedProx (μ = 0.01) | 0.841 ± 0.016 | 0.934 ± 0.021 | 13.1 MB of weights |
+| Centralized | 0.883 ± 0.004 | 0.958 ± 0.006 | 17.2 MB of raw data |
+
+Here FedAvg matches centralized training: the Azure machine models differ far less than the C-MAPSS subsets.
+
+**Explanations** (10 FD004 engines, Claude Opus 5.5): with KG facts, an explanation names 8.5 KG entities on average,
+99% of them present in its evidence; without KG facts it names 2.4. The one unsupported entity was the failure mode
+"HPC degradation": correct domain knowledge, but retrieval (capped at 12 facts) had not passed it in.
 
 ![Held-out RMSE per round](results/rounds.png)
 

@@ -17,7 +17,7 @@ from pathlib import Path
 CMAPSS_URL = "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip"
 CMAPSS_KAGGLE_SLUG = "behrad3d/nasa-cmaps"  # community mirror, used when the NASA link fails
 CMAPSS_FILES = [f"{kind}_FD00{i}.txt" for kind in ("train", "test", "RUL") for i in range(1, 5)]
-AZURE_SLUG = "arnabbiswas1/microsoft-azurepredictive-maintenance"
+AZURE_SLUG = "arnabbiswas1/microsoft-azure-predictive-maintenance"
 AZURE_FILES = [f"PdM_{t}.csv" for t in ("telemetry", "errors", "failures", "machines", "maint")]
 
 
